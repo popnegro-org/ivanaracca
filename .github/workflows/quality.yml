@@ -23,6 +23,8 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Prepare compatible dependency security updates
+        run: npm audit fix --package-lock-only --ignore-scripts || true
       - name: Audit npm dependencies
         run: npm audit --json > npm-audit.json || true
       - name: Upload npm audit report
@@ -30,7 +32,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: npm-audit-${{ github.run_number }}
-          path: npm-audit.json
+          path: |-
+            npm-audit.json
+            package-lock.json
           if-no-files-found: warn
           retention-days: 14
       - name: Typecheck
