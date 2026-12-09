@@ -14,18 +14,18 @@ async function readRoute(route) {
 
 test('all indexable routes are prerendered with canonical metadata and useful content', async () => {
   const routes = [
-    ['/', 'Ivana Racca | Alta Costura y Modista en Maipú, Mendoza', 'Servicios'],
-    ['/eventos', 'Eventos y prensa | Ivana Racca — Maipú, Mendoza', 'Archivo de diseños para escena'],
-    ['/catalogo/trucadoras', 'Trucadoras a medida en Maipú, Mendoza | Ivana Racca', 'Cómo encargar'],
-    ['/catalogo/suspensores', 'Suspensores artesanales en Maipú, Mendoza | Ivana Racca', 'Cómo encargar'],
-    ['/catalogo/ropa-interior', 'Ropa interior en talles especiales | Maipú, Mendoza — Ivana Racca', 'Cómo encargar'],
+    ['/', 'Ivana Racca | Alta Costura y Modista en Maipú, Mendoza', 'Servicios', 'https://ivanaracca.vercel.app/'],
+    ['/eventos', 'Eventos y prensa | Ivana Racca — Maipú, Mendoza', 'Archivo de diseños para escena', 'https://ivanaracca.vercel.app/eventos'],
+    ['/catalogo/trucadoras', 'Trucadoras a medida en Maipú, Mendoza | Ivana Racca', 'Cómo encargar', 'https://ivanaracca.vercel.app/catalogo/trucadoras'],
+    ['/catalogo/suspensores', 'Suspensores artesanales en Maipú, Mendoza | Ivana Racca', 'Cómo encargar', 'https://ivanaracca.vercel.app/catalogo/suspensores'],
+    ['/catalogo/ropa-interior', 'Ropa interior en talles especiales | Maipú, Mendoza — Ivana Racca', 'Cómo encargar', 'https://ivanaracca.vercel.app/catalogo/ropa-interior'],
   ];
 
-  for (const [route, title, content] of routes) {
+  for (const [route, title, content, canonical] of routes) {
     const html = await readRoute(route);
     assert.ok(html.includes(`<title>${title}</title>`), `Missing title for ${route}`);
     assert.ok(html.includes(content), `Missing prerendered content for ${route}`);
-    assert.ok(html.includes('rel="canonical"'), `Missing canonical link for ${route}`);
+    assert.ok(html.includes(`<link rel="canonical" href="${canonical}"`), `Incorrect canonical URL for ${route}`);
     assert.ok(html.includes('application/ld+json'), `Missing structured data for ${route}`);
   }
 });
