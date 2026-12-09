@@ -1,4 +1,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import React, { StrictMode } from 'react';
+import { renderToString } from 'react-dom/server';
+import { LazyMotion, domAnimation } from 'motion/react';
+import { HomePage } from '../src/App';
 import path from 'node:path';
 import { CATALOG_ITEMS, SERVICES, FAQ_ITEMS, COLLECTION_ITEMS } from '../src/data';
 import { EVENT_ITEMS, PRESS_ITEMS } from '../src/data/events';
@@ -38,56 +42,14 @@ function escapeHtml(value: string): string {
 }
 
 function homeContentShell(): string {
-  const services = SERVICES.map(
-    (s) =>
-      `<li><strong>${escapeHtml(s.title)}</strong> — ${escapeHtml(s.description)}</li>`,
-  ).join('');
-  const collection = COLLECTION_ITEMS.map(
-    (c) => `<li>${escapeHtml(c.name)} (${escapeHtml(c.category)})</li>`,
-  ).join('');
-  const catalog = CATALOG_ITEMS.map(
-    (c) =>
-      `<li><a href="/catalogo/${escapeHtml(c.slug)}">${escapeHtml(c.name)}</a> — ${escapeHtml(c.description)}</li>`,
-  ).join('');
-  const faqs = FAQ_ITEMS.slice(0, 5)
-    .map(
-      (f) =>
-        `<li><strong>${escapeHtml(f.question)}</strong> ${escapeHtml(f.answer)}</li>`,
-    )
-    .join('');
-
-  return `<main>
-  <h1>Ivana Racca | Alta Costura y Modista en Maipú, Mendoza</h1>
-  <p>Ivana Racca, diseñadora y modista en Maipú, Mendoza. Alta costura, confección a medida, ajustes y transformaciones, vestuario y ropa interior en talles exclusivos o especiales. Atelier en Canal de Beagle 2520, Maipú (Mendoza). Atención con cita previa, lunes a viernes de 9 a 17 hs. Consultas por WhatsApp.</p>
-  <nav aria-label="Secciones principales">
-    <a href="/#atelier">Atelier</a>
-    <a href="/#coleccion">Colección</a>
-    <a href="/#servicios">Servicios</a>
-    <a href="/#catalogo">Catálogo</a>
-    <a href="/eventos">Eventos</a>
-    <a href="/#contacto">Contacto</a>
-  </nav>
-  <section aria-labelledby="servicios-heading">
-    <h2 id="servicios-heading">Servicios</h2>
-    <ul>${services}</ul>
-  </section>
-  <section aria-labelledby="coleccion-heading">
-    <h2 id="coleccion-heading">Colección</h2>
-    <ul>${collection}</ul>
-  </section>
-  <section aria-labelledby="catalogo-heading">
-    <h2 id="catalogo-heading">Catálogo</h2>
-    <ul>${catalog}</ul>
-  </section>
-  <section aria-labelledby="faq-heading">
-    <h2 id="faq-heading">Preguntas frecuentes</h2>
-    <ul>${faqs}</ul>
-  </section>
-  <section aria-labelledby="contacto-heading">
-    <h2 id="contacto-heading">Contacto</h2>
-    <p>WhatsApp: +54 9 261 753-0617 · Canal de Beagle 2520, M5514 Maipú, Mendoza, Argentina.</p>
-  </section>
-</main>`;
+  // Render the actual React home so the browser can hydrate the exact same tree.
+  return renderToString(
+    <StrictMode>
+      <LazyMotion features={domAnimation}>
+        <HomePage />
+      </LazyMotion>
+    </StrictMode>,
+  );
 }
 
 function eventsContentShell(): string {
