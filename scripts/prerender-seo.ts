@@ -4,7 +4,7 @@ import { renderToString } from 'react-dom/server';
 import { LazyMotion, domAnimation } from 'motion/react';
 import { HomePage } from '../src/App';
 import path from 'node:path';
-import { CATALOG_ITEMS, SERVICES, FAQ_ITEMS, COLLECTION_ITEMS } from '../src/data';
+import { CATALOG_ITEMS } from '../src/data';
 import { EVENT_ITEMS, PRESS_ITEMS } from '../src/data/events';
 import { buildHeadHtml, getServerPageSeo } from '../src/utils/serverSeo';
 
@@ -44,11 +44,15 @@ function escapeHtml(value: string): string {
 function homeContentShell(): string {
   // Render the actual React home so the browser can hydrate the exact same tree.
   return renderToString(
-    <StrictMode>
-      <LazyMotion features={domAnimation}>
-        <HomePage />
-      </LazyMotion>
-    </StrictMode>,
+    React.createElement(
+      StrictMode,
+      null,
+      React.createElement(
+        LazyMotion,
+        { features: domAnimation },
+        React.createElement(HomePage),
+      ),
+    ),
   );
 }
 
