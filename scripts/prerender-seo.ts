@@ -22,11 +22,11 @@ const routes = [
 
 const paymentFallbacks: Record<string, string> = {
   '/gracias':
-    '<main><h1>Pago aprobado</h1><p>Tu pago fue recibido. Cargando el comprobante del Atelier de Ivana Racca…</p></main>',
+    '<main><h1>No se registró una compra</h1><p>Este sitio no procesa compras ni pagos online. Para consultar un encargo, contactá directamente al atelier.</p></main>',
   '/pendiente':
-    '<main><h1>Pago pendiente</h1><p>Tu pago está en proceso de verificación. Cargando el estado de la operación…</p></main>',
+    '<main><h1>No hay pagos pendientes</h1><p>Este sitio no procesa compras ni pagos online. No se registró ningún cobro, pedido ni reserva automática. Para consultar un encargo, contactá directamente al atelier.</p></main>',
   '/error':
-    '<main><h1>Pago rechazado o cancelado</h1><p>No pudimos completar la operación. Cargando las opciones de asistencia…</p></main>',
+    '<main><h1>No se procesó ningún pago</h1><p>Este sitio no procesa compras ni pagos online. No se registró ningún cobro, pedido ni reserva automática. Para consultar un encargo, contactá directamente al atelier.</p></main>',
 };
 
 function escapeHtml(value: string): string {
