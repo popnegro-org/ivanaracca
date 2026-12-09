@@ -1,5 +1,6 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { useReducedMotion } from 'motion/react';
+import * as m from 'motion/react-m';
 import SectionHeader from './SectionHeader';
 import { EVENT_ITEMS, EVENT_TYPE_LABEL } from '../data/events';
 import { navigate } from '../utils/navigation';
@@ -41,7 +42,7 @@ export default function Events() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12">
           {preview.map((item, index) => (
-            <motion.article
+            <m.article
               key={item.id}
               initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -78,7 +79,7 @@ export default function Events() {
                   {item.summary}
                 </p>
               </div>
-            </motion.article>
+            </m.article>
           ))}
         </div>
       </div>

@@ -167,11 +167,19 @@
     }
 
     function scheduleGtag() {
-      if ('requestIdleCallback' in window) {
-        requestIdleCallback(loadGtag, { timeout: 4000 });
-      } else {
-        setTimeout(loadGtag, 2000);
-      }
+      // Keep analytics off the critical rendering path. Load immediately on
+      // meaningful user input, or after a short fallback for passive visits.
+      var interactionEvents = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      var loadOnInteraction = function () {
+        interactionEvents.forEach(function (eventName) {
+          window.removeEventListener(eventName, loadOnInteraction);
+        });
+        loadGtag();
+      };
+      interactionEvents.forEach(function (eventName) {
+        window.addEventListener(eventName, loadOnInteraction, { once: true, passive: true });
+      });
+      window.setTimeout(loadOnInteraction, 8000);
     }
 
     if (document.readyState === 'complete') {

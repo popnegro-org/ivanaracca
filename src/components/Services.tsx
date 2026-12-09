@@ -1,5 +1,6 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { useReducedMotion } from 'motion/react';
+import * as m from 'motion/react-m';
 import SectionHeader from './SectionHeader';
 import { SERVICES } from '../data';
 import { getWhatsAppUrl } from '../utils/whatsapp';
@@ -11,7 +12,7 @@ export default function Services() {
   return (
     <section id="oficio" className="py-20 md:py-32 bg-brand-white border-b border-brand-brown/10">
       <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-20 space-y-16">
-        
+
         {/* Section Header */}
         <SectionHeader
           label="OFICIO"
@@ -22,8 +23,8 @@ export default function Services() {
         {/* 4 Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {SERVICES.map((srv, index) => (
-            <motion.div 
-              key={srv.id} 
+            <m.div
+              key={srv.id}
               initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
@@ -32,17 +33,17 @@ export default function Services() {
             >
               {/* Number and Title */}
               <div className="space-y-4">
-                <span 
-                  aria-hidden="true" 
+                <span
+                  aria-hidden="true"
                   className="font-mono text-3xl font-light text-brand-brown/60 group-hover:text-brand-brown transition-colors block"
                 >
                   {srv.number}
                 </span>
-                
+
                 <h3 className="font-serif text-lg tracking-wider font-semibold text-brand-black">
                   {srv.title}
                 </h3>
-                
+
                 <p className="font-sans text-xs text-brand-black/70 leading-relaxed font-light">
                   {srv.description}
                 </p>
@@ -61,7 +62,7 @@ export default function Services() {
                   <span>→</span>
                 </a>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 

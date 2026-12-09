@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { useReducedMotion } from 'motion/react';
+import * as m from 'motion/react-m';
 import { ChevronDown } from 'lucide-react';
 import SectionHeader from './SectionHeader';
 import { FAQ_ITEMS } from '../data';
@@ -44,7 +45,7 @@ export default function Faq() {
             const buttonId = `faq-button-${item.id}`;
 
             return (
-              <motion.div
+              <m.div
                 key={item.id}
                 itemScope
                 itemProp="mainEntity"
@@ -96,7 +97,7 @@ export default function Faq() {
                     {item.answer}
                   </p>
                 </div>
-              </motion.div>
+              </m.div>
             );
           })}
         </div>
