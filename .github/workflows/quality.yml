@@ -27,3 +27,5 @@ jobs:
         run: npm run lint
       - name: Build
         run: npm run build
+      - name: Production smoke tests
+        run: npm test
