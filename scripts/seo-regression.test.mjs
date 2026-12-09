@@ -14,7 +14,7 @@ async function readRoute(route) {
 
 test('all indexable routes are prerendered with canonical metadata and useful content', async () => {
   const routes = [
-    ['/', 'Ivana Racca | Alta Costura y Modista en Maipú, Mendoza', 'Servicios', 'https://ivanaracca.vercel.app/'],
+    ['/', 'Ivana Racca | Alta Costura y Modista en Maipú, Mendoza', 'Alta Costura y Confección', 'https://ivanaracca.vercel.app/'],
     ['/eventos', 'Eventos y prensa | Ivana Racca — Maipú, Mendoza', 'Archivo de diseños para escena', 'https://ivanaracca.vercel.app/eventos'],
     ['/catalogo/trucadoras', 'Trucadoras a medida en Maipú, Mendoza | Ivana Racca', 'Cómo encargar', 'https://ivanaracca.vercel.app/catalogo/trucadoras'],
     ['/catalogo/suspensores', 'Suspensores artesanales en Maipú, Mendoza | Ivana Racca', 'Cómo encargar', 'https://ivanaracca.vercel.app/catalogo/suspensores'],
@@ -27,6 +27,12 @@ test('all indexable routes are prerendered with canonical metadata and useful co
     assert.ok(html.includes(content), `Missing prerendered content for ${route}`);
     assert.ok(html.includes(`<link rel="canonical" href="${canonical}"`), `Incorrect canonical URL for ${route}`);
     assert.ok(html.includes('application/ld+json'), `Missing structured data for ${route}`);
+    if (route === '/') {
+      assert.ok(html.includes('id=\"servicios\"'), 'Home services section must match the navigation anchor');
+      assert.ok(html.includes('¿Hace vestuario para escena o eventos?'), 'All FAQ entries must be present in prerendered home');
+      assert.ok(html.includes('id=\"mobile-menu\"') || html.includes('Abrir menú de navegación'), 'Home must contain the actual React navigation markup');
+      assert.ok(!html.includes('<div id=\"root\"><main>'), 'Home must not nest a static main shell inside the React root');
+    }
   }
 });
 
