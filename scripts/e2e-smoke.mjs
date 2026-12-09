@@ -53,6 +53,11 @@ try {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
     const pageErrors = [];
     page.on('pageerror', (error) => pageErrors.push(error.message));
+    page.on('console', (message) => {
+      if (message.type() === 'error' && /hydration|did not match|server rendered html/i.test(message.text())) {
+        pageErrors.push(message.text());
+      }
+    });
     await page.route('**/_vercel/speed-insights/script.js', (route) => route.fulfill({
       status: 200,
       contentType: 'application/javascript',
@@ -90,6 +95,9 @@ try {
     assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex, follow');
 
     await page.goto(baseUrl, { waitUntil: 'networkidle' });
+    assert.equal(await page.locator('#servicios').count(), 1, `${viewport.name}: services anchor must exist after hydration`);
+    assert.equal(await page.getByRole('heading', { name: 'El trabajo de una modista' }).count(), 1, `${viewport.name}: hydrated services section missing`);
+    assert.equal(await page.getByRole('heading', { name: '¿Hace vestuario para escena o eventos?' }).count(), 1, `${viewport.name}: last FAQ entry missing after hydration`);
     await page.locator('img').evaluateAll((images) => images.forEach((image) => { image.loading = 'eager'; }));
     await page.waitForFunction(() => [...document.images].every((image) => image.complete), { timeout: 20000 });
     const brokenImages = await page.locator('img').evaluateAll((images) => images

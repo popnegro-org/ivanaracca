@@ -25,7 +25,7 @@ const ErrorView = lazy(() =>
 const ProductPage = lazy(() => import('./components/ProductPage'));
 const EventsPage = lazy(() => import('./components/EventsPage'));
 
-function HomePage() {
+export function HomePage() {
   useEffect(() => {
     applyPageMeta({
       title: 'Ivana Racca | Alta Costura y Modista en Maipú, Mendoza',
