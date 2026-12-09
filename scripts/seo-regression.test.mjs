@@ -16,9 +16,9 @@ test('all indexable routes are prerendered with canonical metadata and useful co
   const routes = [
     ['/', 'Ivana Racca | Alta Costura y Modista en Maipú, Mendoza', 'Servicios'],
     ['/eventos', 'Eventos y prensa | Ivana Racca — Maipú, Mendoza', 'Archivo de diseños para escena'],
-    ['/catalogo/trucadoras', 'Trucadoras', 'Cómo encargar'],
-    ['/catalogo/suspensores', 'Suspensores', 'Cómo encargar'],
-    ['/catalogo/ropa-interior', 'Ropa interior', 'Cómo encargar'],
+    ['/catalogo/trucadoras', 'Trucadoras a medida en Maipú, Mendoza | Ivana Racca', 'Cómo encargar'],
+    ['/catalogo/suspensores', 'Suspensores artesanales en Maipú, Mendoza | Ivana Racca', 'Cómo encargar'],
+    ['/catalogo/ropa-interior', 'Ropa interior en talles especiales | Maipú, Mendoza — Ivana Racca', 'Cómo encargar'],
   ];
 
   for (const [route, title, content] of routes) {
