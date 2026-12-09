@@ -51,6 +51,20 @@ test('production server serves prerendered pages and keeps API disabled', async 
     assert.ok((await response.text()).includes(expectedText), `Missing prerendered content for ${route}`);
   }
 
+  for (const [route, expectedText] of [
+    ['/gracias/', 'No se registró una compra'],
+    ['/pendiente/', 'No hay pagos pendientes'],
+    ['/error/', 'No se procesó ningún pago'],
+  ]) {
+    const response = await fetch(`${baseUrl}${route}`);
+    assert.equal(response.status, 200, `Unexpected status for ${route}`);
+    const html = await response.text();
+    assert.ok(html.includes(expectedText), `Missing safe payment notice for ${route}`);
+    assert.ok(html.includes('no procesa compras ni pagos online'), `Missing payment limitation notice for ${route}`);
+    assert.match(html, /<meta name="robots" content="noindex, follow"/i, `Payment return route must remain noindex: ${route}`);
+    assert.ok(!/MOCK-MP-PAYMENT|Mercado Pago|tracking de Correo|reserva.*24 horas/i.test(html), `Fake payment or fulfillment details found: ${route}`);
+  }
+
   for (const [route, method] of [
     ['/api/orders', 'GET'],
     ['/api/create-preference', 'POST'],

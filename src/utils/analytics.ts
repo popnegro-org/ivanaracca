@@ -152,17 +152,3 @@ export function trackServiceInquiry(serviceTitle: string, serviceNumber: string)
   });
 }
 
-/**
- * Tracks successful purchase/order conversion on GraciasView.
- */
-export function trackPurchaseConversion(details: {
-  paymentId?: string | null;
-  preferenceId?: string | null;
-  externalReference?: string | null;
-}): void {
-  trackEvent('purchase', {
-    transaction_id: details.paymentId || details.externalReference || details.preferenceId || 'order_completed',
-    payment_type: 'mercadopago',
-    currency: 'ARS',
-  });
-}

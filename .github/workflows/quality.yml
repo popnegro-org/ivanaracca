@@ -23,12 +23,26 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Audit npm dependencies
+        run: npm audit --audit-level=moderate --json > npm-audit.json
+      - name: Upload npm audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-audit-${{ github.run_number }}
+          path: npm-audit.json
+          if-no-files-found: warn
+          retention-days: 14
       - name: Typecheck
         run: npm run lint
       - name: Build
         run: npm run build
       - name: Production smoke tests
         run: npm test
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser E2E smoke tests
+        run: npm run test:e2e
 
   lighthouse:
     name: Lighthouse audit (production)

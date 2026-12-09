@@ -76,23 +76,50 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const isGraciasPage = currentPath === '/gracias' || searchParams.get('status') === 'approved';
-  const isPendingPage = currentPath === '/pendiente' || searchParams.get('status') === 'pending';
-  const isErrorPage = currentPath === '/error' || searchParams.get('status') === 'rejected';
-  const isEventsPage = currentPath === '/eventos' || currentPath === '/eventos/';
+  const normalizedPath = currentPath.replace(/\/+$/, '') || '/';
+  const returnPath = normalizedPath === '/gracias' || searchParams.get('status') === 'approved'
+    ? '/gracias'
+    : normalizedPath === '/pendiente' || searchParams.get('status') === 'pending'
+      ? '/pendiente'
+      : normalizedPath === '/error' || searchParams.get('status') === 'rejected'
+        ? '/error'
+        : null;
 
-  const catalogMatch = currentPath.match(/^\/catalogo\/([a-z0-9-]+)\/?$/);
+  useEffect(() => {
+    if (!returnPath) return;
+    const returnMeta = {
+      '/gracias': {
+        title: 'Compras online no disponibles | Ivana Racca',
+        description: 'Este sitio no procesa compras ni pagos online. Consultá por WhatsApp para coordinar un encargo con Ivana Racca.',
+      },
+      '/pendiente': {
+        title: 'Información sobre pagos | Ivana Racca',
+        description: 'Este sitio no procesa pagos ni genera reservas automáticas. Consultá directamente con el atelier.',
+      },
+      '/error': {
+        title: 'Pagos online no disponibles | Ivana Racca',
+        description: 'Los pagos online no están habilitados en este sitio. Contactá al atelier para coordinar un pedido.',
+      },
+    }[returnPath];
+    applyPageMeta({
+      ...returnMeta,
+      canonicalPath: returnPath,
+      robots: 'noindex, follow',
+    });
+  }, [returnPath]);
+
+  const isGraciasPage = returnPath === '/gracias';
+  const isPendingPage = returnPath === '/pendiente';
+  const isErrorPage = returnPath === '/error';
+  const isEventsPage = normalizedPath === '/eventos';
+
+  const catalogMatch = normalizedPath.match(/^\/catalogo\/([a-z0-9-]+)$/);
   const catalogProduct = catalogMatch ? getCatalogBySlug(catalogMatch[1]) : undefined;
 
   if (isGraciasPage) {
     return (
       <Suspense fallback={<div className="min-h-screen bg-brand-ivory" />}>
-        <GraciasView
-          paymentId={searchParams.get('payment_id')}
-          preferenceId={searchParams.get('preference_id')}
-          externalReference={searchParams.get('external_reference')}
-          onGoHome={handleGoHome}
-        />
+        <GraciasView onGoHome={handleGoHome} />
         <SpeedInsights />
       </Suspense>
     );
