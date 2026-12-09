@@ -21,6 +21,6 @@ export const PRIMARY_NAV: NavLink[] = [
 
 /** Secondary links (footer / mobile extra) — no pierden UX */
 export const SECONDARY_NAV: NavLink[] = [
-  { label: 'Oficio', href: '#oficio', kind: 'hash' },
+  { label: 'Oficio', href: '#servicios', kind: 'hash' },
   { label: 'FAQ', href: '#faq', kind: 'hash' },
 ];
