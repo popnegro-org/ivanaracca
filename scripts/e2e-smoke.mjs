@@ -97,6 +97,18 @@ try {
       .map((image) => image.currentSrc || image.src));
     assert.deepEqual(brokenImages, [], `${viewport.name}: broken images: ${brokenImages.join(', ')}`);
 
+    const selectedSlideBefore = await page.locator('[role="tab"][aria-selected="true"]').first().getAttribute('aria-label');
+    await page.getByRole('button', { name: 'Siguiente foto del carousel' }).click();
+    const selectedSlideAfter = await page.locator('[role="tab"][aria-selected="true"]').first().getAttribute('aria-label');
+    assert.notEqual(selectedSlideAfter, selectedSlideBefore, `${viewport.name}: hero carousel did not advance`);
+
+    const firstFaq = page.getByRole('button', { name: /¿Dónde está el atelier de Ivana Racca/ });
+    const faqBefore = await firstFaq.getAttribute('aria-expanded');
+    await firstFaq.click();
+    assert.notEqual(await firstFaq.getAttribute('aria-expanded'), faqBefore, `${viewport.name}: FAQ did not toggle closed/open`);
+    await firstFaq.click();
+    assert.equal(await firstFaq.getAttribute('aria-expanded'), faqBefore, `${viewport.name}: FAQ did not toggle back`);
+
     if (viewport.name === 'mobile') {
       const menuButton = page.getByRole('button', { name: 'Abrir menú de navegación' });
       await menuButton.click();
