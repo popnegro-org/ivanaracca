@@ -224,16 +224,16 @@ export function getServerPageSeo(pathname: string): ServerPageSeo {
   if (normalized === '/gracias' || normalized === '/pendiente' || normalized === '/error') {
     const paymentSeo = {
       '/gracias': {
-        title: 'Pago aprobado | Ivana Racca',
-        description: 'Tu pago fue recibido. Estamos preparando el comprobante de tu operación con Ivana Racca.',
+        title: 'Compras online no disponibles | Ivana Racca',
+        description: 'Este sitio no procesa compras ni pagos online. Consultá por WhatsApp para coordinar un encargo con Ivana Racca.',
       },
       '/pendiente': {
-        title: 'Pago pendiente | Ivana Racca',
-        description: 'Tu pago está en proceso de verificación. Consultá el estado de tu operación con Ivana Racca.',
+        title: 'Información sobre pagos | Ivana Racca',
+        description: 'Este sitio no procesa pagos ni genera reservas automáticas. Consultá directamente con el atelier.',
       },
       '/error': {
-        title: 'Pago rechazado o cancelado | Ivana Racca',
-        description: 'No pudimos completar la operación. Podés volver a intentarlo o solicitar asistencia a Ivana Racca.',
+        title: 'Pagos online no disponibles | Ivana Racca',
+        description: 'Los pagos online no están habilitados en este sitio. Contactá al atelier para coordinar un pedido.',
       },
     }[normalized];
 
