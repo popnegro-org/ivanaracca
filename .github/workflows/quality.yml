@@ -29,3 +29,27 @@ jobs:
         run: npm run build
       - name: Production smoke tests
         run: npm test
+
+  lighthouse:
+    name: Lighthouse audit (production)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run Lighthouse CI
+        env:
+          LHCI_URL: https://ivanaracca.vercel.app/
+        run: npx --yes @lhci/cli@0.15.1 autorun --config=./lighthouserc.cjs
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-pr-reports-${{ github.run_number }}
+          path: .lighthouseci/reports/
+          if-no-files-found: warn
+          retention-days: 14
