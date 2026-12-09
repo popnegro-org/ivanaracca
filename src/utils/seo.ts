@@ -9,6 +9,7 @@ export type PageMeta = {
   canonicalPath: string;
   imagePath?: string;
   imageAlt?: string;
+  robots?: string;
 };
 
 const SITE = 'https://ivanaracca.vercel.app';
@@ -41,6 +42,7 @@ export function applyPageMeta(meta: PageMeta): void {
 
   document.title = meta.title;
   setMeta('name', 'description', meta.description);
+  setMeta('name', 'robots', meta.robots || 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   setCanonical(url);
 
   setMeta('property', 'og:title', meta.title);
