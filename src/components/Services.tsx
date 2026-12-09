@@ -10,7 +10,7 @@ export default function Services() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="oficio" className="py-20 md:py-32 bg-brand-white border-b border-brand-brown/10">
+    <section id="servicios" className="py-20 md:py-32 bg-brand-white border-b border-brand-brown/10">
       <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-20 space-y-16">
 
         {/* Section Header */}
