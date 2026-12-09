@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { test } from 'node:test';
+
+const dist = path.resolve('dist');
+
+async function readRoute(route) {
+  const file = route === '/'
+    ? path.join(dist, 'index.html')
+    : path.join(dist, route.replace(/^\\//, ''), 'index.html');
+  return readFile(file, 'utf8');
+}
+
+test('all indexable routes are prerendered with canonical metadata and useful content', async () => {
+  const routes = [
+    ['/', 'Ivana Racca | Alta Costura y Modista en Maipú, Mendoza', 'Servicios'],
+    ['/eventos', 'Eventos y prensa', 'Archivo de diseños para escena'],
+    ['/catalogo/trucadoras', 'Trucadoras', 'Cómo encargar'],
+    ['/catalogo/suspensores', 'Suspensores', 'Cómo encargar'],
+    ['/catalogo/ropa-interior', 'Ropa interior', 'Cómo encargar'],
+  ];
+
+  for (const [route, title, content] of routes) {
+    const html = await readRoute(route);
+    assert.match(html, new RegExp('<title>[^<]*' + title.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + '[^<]*</title>', 'i'), `Missing title for ${route}`);
+    assert.ok(html.includes(content), `Missing prerendered content for ${route}`);
+    assert.ok(html.includes(`rel="canonical"`), `Missing canonical link for ${route}`);
+    assert.ok(html.includes('application/ld+json'), `Missing structured data for ${route}`);
+  }
+});
+
+test('payment return routes stay noindex and are excluded from the sitemap', async () => {
+  for (const [route, heading] of [
+    ['/gracias', 'Pago aprobado'],
+    ['/pendiente', 'Pago pendiente'],
+    ['/error', 'Pago rechazado o cancelado'],
+  ]) {
+    const html = await readRoute(route);
+    assert.ok(html.includes(heading), `Missing fallback content for ${route}`);
+    assert.match(html, /<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i, `Route must be noindex: ${route}`);
+  }
+
+  const sitemap = await readFile(path.join(dist, 'sitemap.xml'), 'utf8');
+  for (const route of ['/gracias', '/pendiente', '/error']) {
+    assert.ok(!sitemap.includes(`https://ivanaracca.vercel.app${route}`), `Payment route leaked into sitemap: ${route}`);
+  }
+});
+
+test('robots.txt points to the canonical sitemap and blocks payment return routes', async () => {
+  const robots = await readFile(path.join(dist, 'robots.txt'), 'utf8');
+  assert.ok(robots.includes('Sitemap: https://ivanaracca.vercel.app/sitemap.xml'));
+  for (const route of ['/gracias', '/pendiente', '/error']) {
+    assert.ok(robots.includes(`Disallow: ${route}`), `robots.txt must disallow ${route}`);
+  }
+});
