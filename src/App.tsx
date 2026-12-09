@@ -4,7 +4,7 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import Atelier from './components/Atelier';
 import Collection from './components/Collection';
-import RopaMaipuFeature from './components/RopaMaipuFeature';
+import RopaMaipuFeature from './components/RopaMaipuFeature.tsx';
 import Services from './components/Services';
 import Catalog from './components/Catalog';
 import Faq from './components/Faq';
