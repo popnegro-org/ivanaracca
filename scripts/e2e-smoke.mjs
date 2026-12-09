@@ -89,6 +89,25 @@ try {
     assert.equal(await page.locator('h1').innerText(), 'No se registró una compra');
     assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex, follow');
 
+    await page.goto(baseUrl, { waitUntil: 'networkidle' });
+    await page.locator('img').evaluateAll((images) => images.forEach((image) => { image.loading = 'eager'; }));
+    await page.waitForFunction(() => [...document.images].every((image) => image.complete), { timeout: 20000 });
+    const brokenImages = await page.locator('img').evaluateAll((images) => images
+      .filter((image) => image.naturalWidth === 0)
+      .map((image) => image.currentSrc || image.src));
+    assert.deepEqual(brokenImages, [], `${viewport.name}: broken images: ${brokenImages.join(', ')}`);
+
+    if (viewport.name === 'mobile') {
+      const menuButton = page.getByRole('button', { name: 'Abrir menú de navegación' });
+      await menuButton.click();
+      assert.equal(await menuButton.getAttribute('aria-expanded'), 'true');
+      assert.equal(await page.locator('#mobile-menu').isVisible(), true);
+      await page.locator('#mobile-menu a[href="/eventos"]').click();
+      await page.waitForURL('**/eventos/');
+      assert.equal(await page.title(), 'Eventos y prensa | Ivana Racca — Maipú, Mendoza');
+      assert.equal(await page.locator('#mobile-menu').isVisible().catch(() => false), false);
+    }
+
     assert.deepEqual(pageErrors, [], `${viewport.name}: unexpected browser runtime errors: ${pageErrors.join('; ')}`);
     console.log(`PASS ${viewport.name}: ${routes.length} routes + approved query; no horizontal overflow or runtime errors.`);
     await page.close();
