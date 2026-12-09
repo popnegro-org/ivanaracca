@@ -8,14 +8,14 @@ const dist = path.resolve('dist');
 async function readRoute(route) {
   const file = route === '/'
     ? path.join(dist, 'index.html')
-    : path.join(dist, route.replace(/^\\//, ''), 'index.html');
+    : path.join(dist, route.slice(1), 'index.html');
   return readFile(file, 'utf8');
 }
 
 test('all indexable routes are prerendered with canonical metadata and useful content', async () => {
   const routes = [
     ['/', 'Ivana Racca | Alta Costura y Modista en Maipú, Mendoza', 'Servicios'],
-    ['/eventos', 'Eventos y prensa', 'Archivo de diseños para escena'],
+    ['/eventos', 'Eventos y prensa | Ivana Racca — Maipú, Mendoza', 'Archivo de diseños para escena'],
     ['/catalogo/trucadoras', 'Trucadoras', 'Cómo encargar'],
     ['/catalogo/suspensores', 'Suspensores', 'Cómo encargar'],
     ['/catalogo/ropa-interior', 'Ropa interior', 'Cómo encargar'],
@@ -23,9 +23,9 @@ test('all indexable routes are prerendered with canonical metadata and useful co
 
   for (const [route, title, content] of routes) {
     const html = await readRoute(route);
-    assert.match(html, new RegExp('<title>[^<]*' + title.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + '[^<]*</title>', 'i'), `Missing title for ${route}`);
+    assert.ok(html.includes(`<title>${title}</title>`), `Missing title for ${route}`);
     assert.ok(html.includes(content), `Missing prerendered content for ${route}`);
-    assert.ok(html.includes(`rel="canonical"`), `Missing canonical link for ${route}`);
+    assert.ok(html.includes('rel="canonical"'), `Missing canonical link for ${route}`);
     assert.ok(html.includes('application/ld+json'), `Missing structured data for ${route}`);
   }
 });
