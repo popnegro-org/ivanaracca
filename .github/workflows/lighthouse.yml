@@ -1,0 +1,48 @@
+name: Lighthouse audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: URL pública a auditar
+        required: false
+        default: https://ivanaracca.vercel.app/
+  schedule:
+    - cron: '23 10 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/lighthouse.yml'
+      - 'lighthouserc.cjs'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse-production
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    name: Lighthouse (desktop)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run Lighthouse CI
+        env:
+          LHCI_URL: ${{ inputs.url || 'https://ivanaracca.vercel.app/' }}
+        run: npx --yes @lhci/cli@0.15.1 autorun --config=./lighthouserc.cjs
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports-${{ github.run_number }}
+          path: .lighthouseci/reports/
+          if-no-files-found: warn
+          retention-days: 14

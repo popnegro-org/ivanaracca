@@ -65,6 +65,12 @@ El frontend no requiere credenciales de Mercado Pago. El servidor local acepta `
 
 Los CTA principales abren WhatsApp (`5492617530617`). GA4 registra eventos de interacción y generación de leads. No se debe enviar información personal de clientes a logs ni a herramientas de analítica.
 
+## Auditoría Lighthouse
+
+La auditoría automatizada se ejecuta semanalmente (lunes), manualmente desde GitHub Actions y al modificar su configuración en `main`. Usa Lighthouse CI en modo desktop contra `https://ivanaracca.vercel.app/` por defecto; la ejecución manual permite indicar otra URL pública. Genera tres mediciones, aplica umbrales de accesibilidad y SEO como error, y registra rendimiento y buenas prácticas como advertencia. Los informes se conservan como artefacto de GitHub Actions durante 14 días.
+
+Para ejecutarla: **Actions → Lighthouse audit → Run workflow**. La URL debe ser públicamente accesible; despliegues protegidos por SSO no se pueden auditar sin acceso válido.
+
 ## Roadmap de calidad
 
 - [x] Lockfile npm para instalaciones reproducibles.
