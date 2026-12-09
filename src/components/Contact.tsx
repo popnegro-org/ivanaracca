@@ -1,5 +1,6 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { useReducedMotion } from 'motion/react';
+import * as m from 'motion/react-m';
 import SectionHeader from './SectionHeader';
 import { getWhatsAppUrl } from '../utils/whatsapp';
 import { trackEvent, trackWhatsAppClick, trackInstagramClick } from '../utils/analytics';
@@ -39,7 +40,7 @@ export default function Contact() {
               intro="Hablemos de cómo hacerla realidad."
             />
 
-            <motion.div
+            <m.div
               initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
@@ -61,10 +62,10 @@ export default function Contact() {
               >
                 HABLAR CON IVANA
               </a>
-            </motion.div>
+            </m.div>
           </div>
 
-          <motion.div
+          <m.div
             initial={shouldReduceMotion ? false : { opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-50px' }}
@@ -121,7 +122,7 @@ export default function Contact() {
                 </p>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

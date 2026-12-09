@@ -1,5 +1,6 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { useReducedMotion } from 'motion/react';
+import * as m from 'motion/react-m';
 import SectionHeader from './SectionHeader';
 import { getResponsiveImageProps } from '../utils/responsiveImages';
 
@@ -18,7 +19,7 @@ export default function Atelier() {
               title="Ivana Racca"
             />
 
-            <motion.div 
+            <m.div
               initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
@@ -49,11 +50,11 @@ export default function Atelier() {
               <p className="font-medium">
                 Diseño, técnica y oficio para crear prendas con identidad propia.
               </p>
-            </motion.div>
+            </m.div>
           </div>
 
           {/* Right Column (Image) on desktop, top on mobile */}
-          <motion.div 
+          <m.div
             initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.97 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-50px" }}
@@ -71,7 +72,7 @@ export default function Atelier() {
                 height={1195}
               />
             </div>
-          </motion.div>
+          </m.div>
 
         </div>
       </div>

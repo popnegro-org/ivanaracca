@@ -1,5 +1,6 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { useReducedMotion } from 'motion/react';
+import * as m from 'motion/react-m';
 import SectionHeader from './SectionHeader';
 import { CATALOG_ITEMS } from '../data';
 import { getWhatsAppUrl } from '../utils/whatsapp';
@@ -28,7 +29,7 @@ export default function Catalog() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {CATALOG_ITEMS.map((item, index) => (
-            <motion.div
+            <m.div
               key={item.id}
               initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -94,7 +95,7 @@ export default function Catalog() {
                   Ver producto
                 </a>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

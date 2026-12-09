@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { AnimatePresence, useReducedMotion } from 'motion/react';
+import * as m from 'motion/react-m';
 import { getResponsiveImageProps } from '../utils/responsiveImages';
 
 interface CollectionSliderProps {
@@ -137,7 +138,7 @@ export default function CollectionSlider({
 
       {/* Slide Image with Fade Animation */}
       <AnimatePresence mode="wait">
-        <motion.img
+        <m.img
           key={currentIndex}
           src={currentImage}
           {...getResponsiveImageProps(currentImage)}

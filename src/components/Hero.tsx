@@ -1,5 +1,6 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { useReducedMotion } from 'motion/react';
+import * as m from 'motion/react-m';
 import { getWhatsAppUrl } from '../utils/whatsapp';
 import { trackWhatsAppClick, trackCtaClick } from '../utils/analytics';
 import ImageCarousel from './ImageCarousel';
@@ -29,7 +30,7 @@ export default function Hero() {
     <section className="relative min-h-[90vh] md:min-h-screen flex flex-col md:flex-row items-center justify-between pt-24 md:pt-18 pb-0 md:pb-16 overflow-hidden bg-brand-ivory">
       {/* Editorial Content - Left Side */}
       <div className="w-full md:w-1/2 px-6 md:px-12 lg:px-20 py-10 md:py-0 flex flex-col justify-center z-10">
-        <motion.div
+        <m.div
           initial={{ opacity: shouldReduceMotion ? 1 : 0, y: shouldReduceMotion ? 0 : 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: shouldReduceMotion ? 0 : 0.8, ease: 'easeOut' }}
@@ -63,7 +64,7 @@ export default function Hero() {
               VER DISEÑOS PARA EVENTOS
             </a>
           </div>
-        </motion.div>
+        </m.div>
       </div>
 
       {/* Editorial Image - Right Side */}

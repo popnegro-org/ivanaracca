@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { AnimatePresence, useReducedMotion } from 'motion/react';
+import * as m from 'motion/react-m';
 import { X } from 'lucide-react';
 import { getWhatsAppUrl } from '../utils/whatsapp';
 import { trackWhatsAppClick } from '../utils/analytics';
@@ -67,7 +68,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
     <AnimatePresence>
       {isOpen && (
         <>
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.5 }}
             exit={{ opacity: 0 }}
@@ -77,7 +78,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             aria-hidden="true"
           />
 
-          <motion.div
+          <m.div
             ref={drawerRef}
             id="mobile-menu"
             role="dialog"
@@ -178,7 +179,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                 Reservar Cita
               </a>
             </div>
-          </motion.div>
+          </m.div>
         </>
       )}
     </AnimatePresence>

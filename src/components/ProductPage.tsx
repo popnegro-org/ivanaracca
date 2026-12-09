@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { useReducedMotion, motion } from 'motion/react';
+import { useReducedMotion } from 'motion/react';
+import * as m from 'motion/react-m';
 import type { CatalogItem } from '../data';
 import { CATALOG_ITEMS } from '../data';
 import { getWhatsAppUrl } from '../utils/whatsapp';
@@ -98,7 +99,7 @@ export default function ProductPage({ product }: Props) {
 
         <section className="max-w-7xl mx-auto px-6 md:px-10 lg:px-20 pb-16 md:pb-24">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
-            <motion.div
+            <m.div
               initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
@@ -116,7 +117,7 @@ export default function ProductPage({ product }: Props) {
               <span className="absolute top-3 left-3 px-2.5 py-1 bg-brand-black/80 text-brand-white font-mono text-[10px] tracking-widest uppercase backdrop-blur-xs">
                 Fotos ilustrativas
               </span>
-            </motion.div>
+            </m.div>
 
             <div className="space-y-8 lg:sticky lg:top-28">
               <div className="space-y-4">

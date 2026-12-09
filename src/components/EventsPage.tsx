@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { useReducedMotion } from 'motion/react';
+import * as m from 'motion/react-m';
 import Header from './Header';
 import Footer from './Footer';
 import WhatsAppButton from './WhatsAppButton';
@@ -148,7 +149,7 @@ export default function EventsPage() {
           </h2>
 
           {EVENT_ITEMS.map((item, index) => (
-            <motion.article
+            <m.article
               key={item.id}
               id={item.id}
               initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
@@ -197,7 +198,7 @@ export default function EventsPage() {
                   </div>
                 ))}
               </div>
-            </motion.article>
+            </m.article>
           ))}
         </section>
 

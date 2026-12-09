@@ -1,5 +1,6 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { useReducedMotion } from 'motion/react';
+import * as m from 'motion/react-m';
 import SectionHeader from './SectionHeader';
 import CollectionSlider from './CollectionSlider';
 import { COLLECTION_ITEMS } from '../data';
@@ -45,7 +46,7 @@ export default function Collection() {
               : (item.imageUrl ? [item.imageUrl] : []);
 
             return (
-              <motion.div
+              <m.div
                 key={item.id}
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -82,7 +83,7 @@ export default function Collection() {
                     CONSULTAR DISEÑO
                   </a>
                 </div>
-              </motion.div>
+              </m.div>
             );
           })}
         </div>
