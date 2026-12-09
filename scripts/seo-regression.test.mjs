@@ -32,12 +32,14 @@ test('all indexable routes are prerendered with canonical metadata and useful co
 
 test('payment return routes stay noindex and are excluded from the sitemap', async () => {
   for (const [route, heading] of [
-    ['/gracias', 'Pago aprobado'],
-    ['/pendiente', 'Pago pendiente'],
-    ['/error', 'Pago rechazado o cancelado'],
+    ['/gracias', 'No se registró una compra'],
+    ['/pendiente', 'No hay pagos pendientes'],
+    ['/error', 'No se procesó ningún pago'],
   ]) {
     const html = await readRoute(route);
     assert.ok(html.includes(heading), `Missing fallback content for ${route}`);
+    assert.ok(html.includes('no procesa compras ni pagos online'), `Missing payment limitation notice: ${route}`);
+    assert.ok(!/MOCK-MP-PAYMENT|Mercado Pago|tracking de Correo|reserva.*24 horas/i.test(html), `Fake payment or fulfillment details found: ${route}`);
     assert.match(html, /<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i, `Route must be noindex: ${route}`);
   }
 
