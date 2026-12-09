@@ -11,14 +11,14 @@ Sitio institucional y de captación de consultas para **Ivana Racca**, diseñado
 - SEO local para Maipú / Mendoza, metadatos por ruta, prerender y datos estructurados.
 - La web publicada es un frontend Vite/React. No ofrece checkout ni confirma pagos.
 
-**Mercado Pago no está habilitado para producción.** El código experimental de Express en `server.ts` no forma parte de las funciones de Vercel configuradas en este repositorio. No configurar credenciales reales ni publicar ese servidor como backend accesible hasta completar una implementación segura con precios validados en servidor, persistencia durable, autenticación para administración, verificación de firma de webhooks, límites de solicitudes y pruebas de integración. El modo de emulación no representa un pago real.
+**Mercado Pago no está habilitado.** El servidor actual no implementa endpoints de pagos ni de órdenes: cualquier ruta `/api/*` responde 404. No agregar checkout hasta implementar precios validados en servidor, persistencia durable, autenticación administrativa, verificación de firma de webhooks, límites de solicitudes y pruebas de integración.
 
 ## Stack
 
 | Capa | Tecnología |
 |---|---|
 | Frontend | React 19, TypeScript, Vite 6, Tailwind CSS 4, Motion |
-| Servidor experimental | Express (`server.ts`), no habilitado como API de producción |
+| Servidor local / preview | Express (`server.ts`), sin endpoints de negocio |
 | Deploy | Vercel |
 | Analytics | GA4 (`G-48NQ6Q1TT0`) |
 
@@ -50,7 +50,7 @@ src/
   utils/analytics.ts      # Eventos GA4
   utils/whatsapp.ts       # Enlaces y mensajes de WhatsApp
 scripts/prerender-seo.ts  # HTML semántico por ruta
-server.ts                 # Servidor Express experimental; no producción
+server.ts                 # Servidor local/preview; /api/* responde 404
 public/images/            # Imágenes optimizadas
 index.html                # SEO, GEO, JSON-LD y preload LCP
 public/sitemap.xml        # Rutas indexables
@@ -59,14 +59,7 @@ vercel.json               # Headers y caché estática
 
 ## Variables de entorno
 
-El frontend publicado no requiere credenciales de Mercado Pago. Para pruebas locales del servidor experimental:
-
-```env
-APP_URL=http://localhost:3000
-MERCADO_PAGO_ACCESS_TOKEN=
-```
-
-No usar credenciales reales ni exponer el servidor experimental en producción.
+El frontend no requiere credenciales de Mercado Pago. El servidor local acepta `PORT` (por defecto `3000`).
 
 ## Captación y privacidad
 
