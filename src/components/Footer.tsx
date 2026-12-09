@@ -72,6 +72,12 @@ export default function Footer() {
               </a>
             ))}
             <a
+              href="https://ropamaipu.vercel.app/"
+              className="font-mono text-[10px] uppercase tracking-widest text-brand-ivory/70 hover:text-brand-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-brown"
+            >
+              Ropa Maipú
+            </a>
+            <a
               href="/eventos#prensa"
               onClick={(e) => {
                 e.preventDefault();
