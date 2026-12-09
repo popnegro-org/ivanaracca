@@ -1,5 +1,5 @@
 import React from 'react';
-import { Instagram, MessageCircle, MapPin, ArrowUpRight } from 'lucide-react';
+import { Instagram, MessageCircle, MapPin } from 'lucide-react';
 import { getWhatsAppUrl } from '../utils/whatsapp';
 import { trackWhatsAppClick, trackInstagramClick, trackEvent } from '../utils/analytics';
 import { PRIMARY_NAV, SECONDARY_NAV } from '../nav';
@@ -85,26 +85,6 @@ export default function Footer() {
               Prensa
             </a>
           </nav>
-        </div>
-
-        <div className="mt-8 border-b border-brand-white/10 pb-8">
-          <a
-            href="https://ropamaipu.vercel.app/?utm_source=ivanaracca&utm_medium=referral&utm_campaign=cross_site"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex max-w-2xl flex-col gap-2 text-brand-ivory/80 transition-colors hover:text-brand-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-brown"
-          >
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-ivory/55">
-              También te puede interesar
-            </span>
-            <span className="inline-flex items-center gap-2 font-serif text-lg">
-              Ropa Maipú <span className="text-sm italic text-brand-ivory/65">by Ivana Racca</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
-            </span>
-            <span className="text-sm text-brand-ivory/65">
-              Prendas seleccionadas y ropa de segunda mano en Maipú, Mendoza.
-            </span>
-          </a>
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs font-mono text-brand-ivory/85 tracking-wider uppercase text-left">
